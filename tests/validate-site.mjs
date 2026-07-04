@@ -32,9 +32,31 @@ assert.match(css, /prefers-reduced-motion:\s*reduce/, "CSS must support reduced 
 assert.match(css, /:focus-visible/, "CSS must define visible focus");
 assert.doesNotMatch(css, /background-clip:\s*text/, "gradient text is banned");
 
-assert.match(script, /localStorage/, "script should enhance checklists with localStorage");
+assert.match(script, /readChecklistState/, "script should read checklist state through the helper");
 assert.match(script, /IntersectionObserver/, "script should enhance active phase navigation");
 assert.match(state, /export function readChecklistState/, "state helper must export readChecklistState");
 assert.match(state, /export function toggleChecklistItem/, "state helper must export toggleChecklistItem");
+assert.match(state, /localStorage/, "state helper should default to localStorage");
+
+const stateModule = await import("../src/state.mjs");
+const memoryStorage = {
+  value: "",
+  getItem() {
+    return this.value;
+  },
+  setItem(_key, value) {
+    this.value = value;
+  },
+};
+
+assert.deepEqual(stateModule.readChecklistState(memoryStorage), {}, "empty storage should read as empty state");
+const toggled = stateModule.toggleChecklistItem({}, "fase-0-altar");
+assert.deepEqual(toggled, { "fase-0-altar": true }, "toggle should enable missing checklist item");
+assert.equal(stateModule.writeChecklistState(toggled, memoryStorage), true, "write should report success");
+assert.deepEqual(
+  stateModule.readChecklistState(memoryStorage),
+  { "fase-0-altar": true },
+  "written checklist state should round-trip"
+);
 
 console.log("Site validation passed");
