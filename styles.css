@@ -1,20 +1,22 @@
 :root {
   color-scheme: dark;
-  --bg: oklch(0.11 0.035 286);
-  --bg-soft: oklch(0.145 0.04 286);
-  --surface: oklch(0.17 0.045 286);
-  --surface-raised: oklch(0.22 0.055 286);
-  --ink: oklch(0.96 0.012 286);
-  --muted: oklch(0.76 0.035 286);
-  --primary: oklch(0.66 0.18 343);
-  --primary-deep: oklch(0.34 0.11 343);
+  --bg: oklch(0.105 0.035 238);
+  --bg-soft: oklch(0.145 0.045 210);
+  --surface: oklch(0.17 0.045 222);
+  --surface-raised: oklch(0.225 0.055 232);
+  --surface-warm: oklch(0.22 0.055 38);
+  --ink: oklch(0.965 0.014 88);
+  --muted: oklch(0.78 0.04 188);
+  --primary: oklch(0.66 0.18 28);
+  --primary-deep: oklch(0.34 0.12 28);
   --accent: oklch(0.82 0.15 82);
+  --aether: oklch(0.72 0.13 184);
   --danger: oklch(0.68 0.17 29);
-  --line: oklch(0.34 0.06 286);
-  --line-soft: oklch(0.27 0.045 286);
-  --shadow: oklch(0.05 0.02 286 / 0.45);
+  --line: oklch(0.35 0.055 218);
+  --line-soft: oklch(0.27 0.04 218);
+  --shadow: oklch(0.05 0.02 238 / 0.45);
   --max: 1160px;
-  --radius: 14px;
+  --radius: 8px;
 }
 
 * {
@@ -28,8 +30,7 @@ html {
 body {
   margin: 0;
   background:
-    radial-gradient(circle at 85% 0%, oklch(0.22 0.09 343 / 0.58), transparent 34rem),
-    linear-gradient(180deg, var(--bg), oklch(0.085 0.03 286));
+    linear-gradient(135deg, oklch(0.16 0.06 216) 0%, var(--bg) 38%, oklch(0.12 0.05 31) 100%);
   color: var(--ink);
   font-family:
     Avenir Next,
@@ -107,12 +108,12 @@ a:hover {
 .hero-overlay {
   z-index: -2;
   background:
-    linear-gradient(90deg, oklch(0.07 0.03 286 / 0.98) 0%, oklch(0.09 0.035 286 / 0.9) 34%, oklch(0.11 0.04 286 / 0.52) 66%, oklch(0.08 0.03 286 / 0.72) 100%),
+    linear-gradient(90deg, oklch(0.07 0.03 238 / 0.98) 0%, oklch(0.09 0.035 220 / 0.9) 34%, oklch(0.12 0.045 31 / 0.46) 66%, oklch(0.08 0.03 238 / 0.72) 100%),
     linear-gradient(0deg, var(--bg) 0%, transparent 42%);
 }
 
 .hero-content {
-  width: calc(100% - 32px);
+  width: min(var(--max), calc(100vw - 32px));
   max-width: var(--max);
   margin: 0 auto;
   padding: clamp(48px, 9vw, 104px) 0 clamp(32px, 6vw, 72px);
@@ -129,9 +130,9 @@ a:hover {
 .source-pill {
   margin: 0 0 18px;
   padding: 7px 12px;
-  border: 1px solid oklch(0.72 0.14 343 / 0.64);
+  border: 1px solid oklch(0.78 0.14 82 / 0.64);
   border-radius: 999px;
-  background: oklch(0.21 0.08 343 / 0.78);
+  background: oklch(0.2 0.07 28 / 0.78);
   color: var(--ink);
 }
 
@@ -147,7 +148,8 @@ h1 {
   margin: 0;
   font-size: clamp(2.75rem, 8vw, 5.8rem);
   line-height: 0.95;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
 }
 
 h2 {
@@ -155,7 +157,8 @@ h2 {
   margin: 0;
   font-size: clamp(2rem, 5vw, 4.1rem);
   line-height: 1.03;
-  letter-spacing: -0.025em;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
 }
 
 h3 {
@@ -173,7 +176,7 @@ p {
 }
 
 .hero-copy {
-  max-width: 680px;
+  max-width: min(680px, 100%);
   margin-top: 22px;
   font-size: clamp(1.08rem, 2vw, 1.28rem);
 }
@@ -210,8 +213,8 @@ p {
 }
 
 .button.secondary {
-  border: 1px solid oklch(0.65 0.07 286);
-  background: oklch(0.19 0.05 286 / 0.72);
+  border: 1px solid oklch(0.68 0.08 184);
+  background: oklch(0.18 0.05 218 / 0.72);
   color: var(--ink);
 }
 
@@ -228,7 +231,7 @@ p {
   padding: 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: oklch(0.13 0.04 286 / 0.72);
+  background: oklch(0.13 0.04 218 / 0.72);
 }
 
 .quick-facts dt {
@@ -253,7 +256,7 @@ p {
   overflow-x: auto;
   padding: 12px max(16px, calc((100vw - var(--max)) / 2));
   border-bottom: 1px solid var(--line-soft);
-  background: oklch(0.105 0.035 286 / 0.94);
+  background: oklch(0.105 0.035 238 / 0.94);
   backdrop-filter: blur(16px);
   scrollbar-width: thin;
 }
@@ -313,7 +316,7 @@ main {
   margin-bottom: 20px;
   padding: 7px 11px;
   border-radius: 999px;
-  background: oklch(0.19 0.055 286);
+  background: oklch(0.19 0.055 218);
   color: var(--accent);
 }
 
@@ -337,7 +340,84 @@ main {
 }
 
 .decision-card p {
-  color: oklch(0.8 0.035 286);
+  color: oklch(0.82 0.035 188);
+}
+
+.quest-grid,
+.manual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.quest-card,
+.manual-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(180deg, oklch(0.24 0.055 218 / 0.92), oklch(0.16 0.045 222 / 0.96));
+  box-shadow: 0 18px 44px var(--shadow);
+}
+
+.quest-card h3,
+.manual-card h3 {
+  margin-top: 12px;
+}
+
+.quest-step {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  padding: 5px 9px;
+  border: 1px solid oklch(0.72 0.12 184 / 0.7);
+  border-radius: 999px;
+  background: oklch(0.2 0.06 184 / 0.28);
+  color: var(--aether);
+  font-size: 0.78rem;
+  font-weight: 850;
+}
+
+.quest-list {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  color: oklch(0.84 0.032 188);
+}
+
+.quest-list li {
+  min-width: 0;
+  padding-left: 12px;
+  border-left: 3px solid oklch(0.62 0.12 184 / 0.58);
+}
+
+.quest-list strong {
+  color: var(--ink);
+}
+
+.vault-manual {
+  max-width: min(1240px, calc(100% - 32px));
+}
+
+.vault-manual .section-copy {
+  max-width: 980px;
+}
+
+.manual-grid {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.manual-card {
+  background:
+    linear-gradient(180deg, oklch(0.25 0.065 38 / 0.72), oklch(0.16 0.045 222 / 0.98));
+}
+
+.manual-card p {
+  color: oklch(0.84 0.035 188);
 }
 
 .badge {
@@ -372,7 +452,7 @@ main {
   grid-template-columns: 24px 1fr;
   gap: 10px;
   align-items: start;
-  color: oklch(0.84 0.025 286);
+  color: oklch(0.84 0.03 188);
 }
 
 .check-item input {
@@ -387,7 +467,7 @@ main {
 }
 
 .check-item:has(input:checked) span {
-  color: oklch(0.68 0.035 286);
+  color: oklch(0.68 0.035 188);
   text-decoration: line-through;
   text-decoration-thickness: 0.08em;
 }
@@ -402,7 +482,7 @@ main {
   inset: 44px -12vw auto;
   z-index: -1;
   height: 54%;
-  background: linear-gradient(90deg, oklch(0.28 0.11 343 / 0.22), transparent);
+  background: linear-gradient(90deg, oklch(0.34 0.12 28 / 0.24), oklch(0.26 0.1 184 / 0.08), transparent);
 }
 
 .source-list {
@@ -438,7 +518,7 @@ main {
 
 .site-footer p {
   max-width: 900px;
-  color: oklch(0.7 0.035 286);
+  color: oklch(0.74 0.035 188);
 }
 
 @media (max-width: 860px) {
@@ -452,7 +532,7 @@ main {
 
   .hero-overlay {
     background:
-      linear-gradient(90deg, oklch(0.07 0.03 286 / 0.96), oklch(0.09 0.035 286 / 0.72)),
+      linear-gradient(90deg, oklch(0.07 0.03 238 / 0.96), oklch(0.09 0.035 218 / 0.72)),
       linear-gradient(0deg, var(--bg) 0%, transparent 55%);
   }
 
@@ -473,16 +553,25 @@ main {
   .hero-content,
   .phase-section,
   .site-footer {
-    width: calc(100% - 48px);
+    width: min(var(--max), calc(100vw - 48px));
     max-width: var(--max);
   }
 
+  p {
+    max-width: 100%;
+    text-wrap: wrap;
+  }
+
   h1 {
-    font-size: clamp(2.35rem, 15vw, 3.6rem);
+    font-size: clamp(2.15rem, 11vw, 3rem);
   }
 
   h2 {
-    font-size: clamp(1.9rem, 10vw, 2.7rem);
+    font-size: clamp(1.65rem, 8vw, 2.25rem);
+  }
+
+  .hero-copy {
+    font-size: 1rem;
   }
 
   .hero-actions,
@@ -502,6 +591,11 @@ main {
   }
 
   .decision-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quest-grid,
+  .manual-grid {
     grid-template-columns: 1fr;
   }
 }
