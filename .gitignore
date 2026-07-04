@@ -1,0 +1,6 @@
+.codex/
+.superpowers/
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
